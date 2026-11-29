@@ -1,0 +1,19 @@
+{
+  "name": "gstack",
+  "displayName": "gstack — Autonomous Engineering Organization",
+  "version": "1.105.0",
+  "description": "Always-on global engineering organization powered by Garry Tan's gstack Manifesto: Antigravity dynamically scales 0 to 10 native employees across 5 auto-activating departments by task tier, with persistent per-project /deactivate-gstack and /activate-gstack controls.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build a new feature from scratch — reframe the idea, lock architecture, implement, review, and QA it",
+    "Audit and fix our latest changes for hidden bugs, security risks, and test gaps",
+    "Run /deactivate-gstack to pause organization automation for this project"
+  ],
+  "author": {
+    "name": "Garry Tan (Antigravity Global Plugin)",
+    "url": "https://github.com/garrytan/gstack"
+  },
+  "homepage": "https://github.com/garrytan/gstack",
+  "repository": "https://github.com/garrytan/gstack",
+  "license": "MIT"
+}

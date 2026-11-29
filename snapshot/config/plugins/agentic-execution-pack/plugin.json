@@ -1,0 +1,17 @@
+{
+  "name": "agentic-execution-pack",
+  "displayName": "Autonomous Workflow & Loop Engine",
+  "description": "One-click bundle for multi-phase autonomous execution, continuous loops, and customizable agent modes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "gsd",
+    "workflow",
+    "autonomous",
+    "ralph-loop",
+    "roo-modes"
+  ]
+}

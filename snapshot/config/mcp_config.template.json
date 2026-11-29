@@ -1,0 +1,61 @@
+{
+  "mcpServers": {
+    "StitchMCP": {
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://stitch.googleapis.com/mcp",
+        "--header",
+        "X-Goog-Api-Key: ${STITCH_API_KEY}"
+      ],
+      "command": "npx"
+    },
+    "chrome-devtools-mcp": {
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "command": "npx"
+    },
+    "cloudrun": {
+      "args": [
+        "-y",
+        "@google-cloud/cloud-run-mcp"
+      ],
+      "command": "npx"
+    },
+    "github-mcp-server": {
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "command": "npx",
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "google-developer-knowledge": {
+      "headers": {
+        "X-Goog-Api-Key": "${GOOGLE_DEV_KNOWLEDGE_API_KEY}"
+      },
+      "serverUrl": "https://developerknowledge.googleapis.com/mcp"
+    },
+    "vercel": {
+      "args": [
+        "-y",
+        "vercel-mcp-pro"
+      ],
+      "command": "npx",
+      "env": {
+        "VERCEL_TOKEN": "${VERCEL_TOKEN}"
+      }
+    },
+    "graphify": {
+      "command": "python",
+      "args": [
+        "-m",
+        "graphify.serve"
+      ]
+    }
+  }
+}

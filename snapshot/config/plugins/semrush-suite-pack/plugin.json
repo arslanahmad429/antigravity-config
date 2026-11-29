@@ -1,0 +1,23 @@
+{
+  "name": "semrush-suite-pack",
+  "displayName": "Semrush Master SEO Suite",
+  "description": "Master Semrush SEO Suite: Complete consolidated suite of all 8 Semrush SEO skills covering keyword research, technical SEO audits, backlink profiles, competitor link & content gaps, SERP analysis, schema markup JSON-LD, internal linking architecture, and content briefs, plus complete reference for all 14 Semrush MCP tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "semrush",
+    "seo",
+    "keyword-research",
+    "backlinks",
+    "site-audit",
+    "serp",
+    "competitor-analysis",
+    "schema-markup",
+    "content-brief",
+    "internal-links",
+    "mcp"
+  ]
+}

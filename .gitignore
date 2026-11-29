@@ -1,0 +1,14 @@
+# Never commit live credentials, caches, or machine-local state
+*.bak
+*.tmp
+*.env
+.env.*
+secrets.*
+oauth_creds.json
+google_accounts.json
+mcp_config.json
+config.json
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

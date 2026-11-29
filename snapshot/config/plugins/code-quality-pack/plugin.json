@@ -1,0 +1,17 @@
+{
+  "name": "code-quality-pack",
+  "displayName": "Code Quality & Architecture Suite",
+  "description": "One-click bundle for AST-level code reviews, structural deslopping, and production-first system architecture.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "code-quality",
+    "code-humanizer",
+    "coderabbit",
+    "architecture",
+    "ast"
+  ]
+}

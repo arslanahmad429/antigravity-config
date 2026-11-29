@@ -1,0 +1,20 @@
+{
+  "name": "coderabbit-suite-pack",
+  "displayName": "CodeRabbit Master Code Review & Autofix Suite",
+  "description": "Master CodeRabbit Code Review & Autofix Suite: Complete consolidated suite of all CodeRabbit capabilities covering automated AI code reviews, AST quality & security inspections, GitHub PR review thread harvesting, safe approval-driven autofix application, and CLI workflows.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "coderabbit",
+    "code-review",
+    "autofix",
+    "ast",
+    "security",
+    "github",
+    "pr-review",
+    "cli"
+  ]
+}

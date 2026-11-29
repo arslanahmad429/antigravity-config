@@ -1,0 +1,20 @@
+{
+  "name": "google-cloud-suite-pack",
+  "displayName": "Google Cloud Developer Suite",
+  "description": "Master Google Cloud Developer Suite: Complete consolidated suite for Google Cloud Platform (GCP) development, covering gcloud CLI safety-critical guardrails, IAM authentication & ADC, project onboarding, dynamic Google skill discovery, and Developer Knowledge MCP tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "gcp",
+    "google-cloud",
+    "gcloud",
+    "iam",
+    "adc",
+    "developer-knowledge",
+    "cloud-run",
+    "bigquery"
+  ]
+}

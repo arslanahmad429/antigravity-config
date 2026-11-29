@@ -1,0 +1,21 @@
+{
+  "name": "data-agent-kit-suite-pack",
+  "displayName": "Google Cloud Data Agent Kit Suite",
+  "description": "Master Google Cloud Data Engineering Suite: Complete consolidated suite of all 40 Data Agent Kit skills covering BigQuery, Spark, Dataproc, Cloud Storage, dbt, Dataform, Composer (Airflow), and ML analytics.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "gcp",
+    "bigquery",
+    "dataproc",
+    "spark",
+    "airflow",
+    "composer",
+    "dataform",
+    "dbt",
+    "cloud-storage"
+  ]
+}

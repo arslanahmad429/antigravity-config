@@ -1,0 +1,21 @@
+{
+  "name": "figma-suite-pack",
+  "displayName": "Figma Master Engineering & Design Suite",
+  "description": "Master Figma Engineering & Design Suite: Complete consolidated suite of all 18 Figma skills covering design-to-code implementation, Code Connect mappings, code-to-design workflows, design system & library generation, canvas API manipulation (use_figma for Design, FigJam, and Slides), motion & animation translation, generative plugins, GLSL/SkSL shaders, and all 39 Figma MCP tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "figma",
+    "design",
+    "figjam",
+    "slides",
+    "design-to-code",
+    "code-connect",
+    "design-systems",
+    "shaders",
+    "mcp"
+  ]
+}

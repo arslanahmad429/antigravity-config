@@ -1,0 +1,15 @@
+{
+  "name": "creative-portfolio-suite-pack",
+  "displayName": "Creative Portfolio, 3D WebGL & Motion Suite",
+  "description": "High-craft arsenal for Awwwards-grade designer, media, marketing, YouTube automation, and 3D WebGL portfolios. Bundles Three.js/R3F/Shaders, official GSAP/Lenis motion choreography, 30+ live-extracted studio DESIGN.md systems, WCAG-verified studio color palettes, and portfolio template blueprints.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "suggestedPrompts": [
+    "Design a bespoke DESIGN.md and 3D portfolio architecture for a media and YouTube automation client",
+    "Build an interactive React Three Fiber hero stage with GSAP ScrollTrigger and Lenis smooth scrolling",
+    "Select a WCAG-verified studio color palette and portfolio archetype without AI design slop"
+  ]
+}

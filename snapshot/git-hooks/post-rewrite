@@ -1,0 +1,14 @@
+#!/bin/sh
+# Graphify global post-rewrite hook (after rebase or commit --amend)
+if [ -f "graphify-out/graph.json" ]; then
+    graphify update . >/dev/null 2>&1 &
+fi
+
+GIT_DIR=$(git rev-parse --git-dir 2>/dev/null)
+if [ -n "$GIT_DIR" ] && [ -f "$GIT_DIR/hooks/post-rewrite" ]; then
+    LOCAL_HOOK="$GIT_DIR/hooks/post-rewrite"
+    THIS_HOOK=$(readlink -f "$0" 2>/dev/null || echo "$0")
+    if [ "$LOCAL_HOOK" != "$THIS_HOOK" ]; then
+        "$LOCAL_HOOK" "$@"
+    fi
+fi

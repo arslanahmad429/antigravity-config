@@ -1,0 +1,16 @@
+{
+  "graphify-auto-update": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python {{HOME_POSIX}}/.gemini/config/scripts/graphify_post_tool.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

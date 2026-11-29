@@ -1,0 +1,15 @@
+{
+  "name": "anti-slop-pack",
+  "displayName": "Anti-Slop Master Suite",
+  "description": "Complete consolidated suite of all 9 anti-slop skills for code and design.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad"
+  },
+  "keywords": [
+    "anti-slop",
+    "unslop",
+    "humanizer",
+    "quality-gate"
+  ]
+}

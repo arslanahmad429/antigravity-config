@@ -1,0 +1,19 @@
+{
+  "name": "vercel-suite-pack",
+  "displayName": "Vercel Master Suite",
+  "description": "Master Vercel Engineering Suite: Complete consolidated suite of all 37 Vercel deployment, AI SDK, cloud architecture, and development skills, plus comprehensive reference and schemas for all 70 Vercel MCP tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Arslan Ahmad",
+    "url": "https://github.com/arslanahmad429"
+  },
+  "keywords": [
+    "vercel",
+    "vercel-suite",
+    "mcp",
+    "deployments",
+    "ai-sdk",
+    "serverless",
+    "cloud"
+  ]
+}
