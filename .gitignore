@@ -6,8 +6,10 @@
 secrets.*
 oauth_creds.json
 google_accounts.json
-mcp_config.json
-config.json
+/mcp_config.json
+snapshot/config/mcp_config.json
+/config.json
+snapshot/config/config.json
 node_modules/
 __pycache__/
 .DS_Store
