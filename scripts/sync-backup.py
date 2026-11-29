@@ -22,6 +22,7 @@ Security guarantees:
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import pathlib
@@ -29,6 +30,31 @@ import re
 import shutil
 import subprocess
 import sys
+
+# Standalone skills already consolidated inside the backup's suite packs
+# (so pre-existing standalone installs on a new laptop are archived instead of duplicated)
+CONSOLIDATED_SUBSKILLS = {
+    # design-suite / anti-slop-suite / code-quality-suite
+    "antislop", "antislop-code", "antislop-ui", "antislop-copywriting", "antislop-human",
+    "antislop-layoutmobile", "anti-slop-design", "avoid-ai-design", "unslop",
+    "design-md", "taste-skill", "impeccable", "emil-design-eng",
+    "coderabbit", "code-humanizer", "system-architecture-designer",
+    # execution-suite
+    "gsd", "ralph-loop", "roo-code-modes",
+    # gstack standalone skills (consolidated into 5 gstack department skills)
+    "gstack", "office-hours", "plan-ceo-review", "plan-eng-review", "plan-design-review",
+    "plan-devex-review", "autoplan", "spec", "design-consultation", "design-review",
+    "design-shotgun", "design-html", "design-motion", "review", "build-check",
+    "deslop-shared-libs", "test-audit", "health", "devex-review", "modernize",
+    "qa", "qa-only", "browse", "benchmark", "canary", "ship", "gstack-ship",
+    "land-and-deploy", "setup-deploy", "landing-report", "document-release",
+    "document-generate", "retro", "learn", "context-save", "context-restore",
+    "diagram", "careful", "freeze", "guard", "unfreeze", "eval-plan", "write-skill",
+    "make-pdf", "scrape", "skillify", "setup-gbrain", "sync-gbrain", "gstack-upgrade",
+    "codex", "claude-code", "ubicloud", "captain", "runaway-stopper", "plan-tune",
+    "benchmark-models", "open-gstack-browser", "setup-browser-cookies", "pair-agent",
+    "ios-qa", "ios-fix", "ios-clean", "ios-design-review", "ios-sync",
+}
 
 SECRET_KEY_TOKENS = ("token", "api_key", "apikey", "secret", "password", "passwd", "x-goog-api-key", "authorization")
 IGNORED_SECRET_KEYS = {"authprovidertype", "tokentype", "secretname"}
@@ -242,6 +268,81 @@ def substitute_placeholders(text: str, secrets: dict[str, str]) -> str:
     return text
 
 
+def read_plugin_name(plugin_dir: pathlib.Path) -> str:
+    pj = plugin_dir / "plugin.json"
+    if pj.exists():
+        try:
+            d = json.loads(pj.read_text(encoding="utf-8"))
+            if isinstance(d.get("name"), str) and d["name"].strip():
+                return d["name"].strip().lower()
+        except Exception:
+            pass
+    return plugin_dir.name.lower()
+
+
+def read_skill_name(skill_dir: pathlib.Path) -> str:
+    sm = skill_dir / "SKILL.md"
+    if sm.exists():
+        try:
+            txt = sm.read_text(encoding="utf-8", errors="replace")
+            if txt.startswith("---"):
+                fm = txt.split("---", 2)[1]
+                m = re.search(r"^name:\s*(.+)$", fm, re.MULTILINE)
+                if m:
+                    return m.group(1).strip().strip("\"'").lower()
+        except Exception:
+            pass
+    return skill_dir.name.lower()
+
+
+def collect_backup_catalog(snap: pathlib.Path) -> tuple[set[str], set[str], set[str]]:
+    """Return (plugin_dir_names, plugin_manifest_names, covered_skill_names)."""
+    plugin_dirs: set[str] = set()
+    plugin_names: set[str] = set()
+    covered_skills: set[str] = set(CONSOLIDATED_SUBSKILLS)
+
+    snap_plugins = snap / "config" / "plugins"
+    if snap_plugins.exists():
+        for pd in snap_plugins.iterdir():
+            if not pd.is_dir():
+                continue
+            plugin_dirs.add(pd.name.lower())
+            plugin_names.add(read_plugin_name(pd))
+            sdir = pd / "skills"
+            if sdir.exists():
+                for sd in sdir.iterdir():
+                    if sd.is_dir():
+                        covered_skills.add(sd.name.lower())
+                        covered_skills.add(read_skill_name(sd))
+
+    for loose_root in (snap / "config" / "skills", snap / "agents-skills"):
+        if loose_root.exists():
+            for sd in loose_root.iterdir():
+                if sd.is_dir():
+                    covered_skills.add(sd.name.lower())
+                    covered_skills.add(read_skill_name(sd))
+
+    return plugin_dirs, plugin_names, covered_skills
+
+
+def is_covered_by_backup(skill_name: str, covered_skills: set[str]) -> bool:
+    s = skill_name.lower()
+    if s in covered_skills:
+        return True
+    # Any standalone gstack-* skill (from old 42-skill installs or CLI installs) is superseded by the 5 gstack departments
+    if s.startswith("gstack-"):
+        return True
+    return False
+
+
+def archive_move(src: pathlib.Path, archive_root: pathlib.Path, category: str) -> None:
+    dst = archive_root / category / src.name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        shutil.rmtree(dst) if dst.is_dir() else dst.unlink()
+    shutil.move(str(src), str(dst))
+
+
 def cmd_restore(
     repo_dir: pathlib.Path,
     target_home: pathlib.Path,
@@ -278,6 +379,48 @@ def cmd_restore(
                 val = ""
             if val:
                 secrets[ph] = val
+
+    # --- Suite-Aware Deduplication & Clean-Replace (Backup Suite Always Wins) ---
+    backup_plugin_dirs, backup_plugin_names, covered_skills = collect_backup_catalog(snap)
+    ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    archive_root = cfg_dst / f".restore-archive-{ts}"
+    archived_plugins: list[str] = []
+    archived_skills: list[str] = []
+
+    # 1. Cleanly archive & remove any pre-existing plugin folder that collides by dir name,
+    #    manifest name (including numeric Marketplace IDs), OR whose skills are 100% covered
+    #    by the backup's consolidated suites — preventing leftover standalone skills!
+    live_plugins = cfg_dst / "plugins"
+    if live_plugins.exists():
+        for existing in sorted(live_plugins.iterdir()):
+            if not existing.is_dir():
+                continue
+            dir_l = existing.name.lower()
+            manifest_l = read_plugin_name(existing)
+            sdir = existing / "skills"
+            existing_skills = (
+                [read_skill_name(sd) for sd in sdir.iterdir() if sd.is_dir()] if sdir.exists() else []
+            )
+            all_skills_covered = bool(existing_skills) and all(
+                is_covered_by_backup(sk, covered_skills) for sk in existing_skills
+            )
+            if dir_l in backup_plugin_dirs or manifest_l in backup_plugin_names or all_skills_covered:
+                archive_move(existing, archive_root, "plugins")
+                archived_plugins.append(existing.name)
+
+    # 2. Deduplicate pre-existing standalone skills in ~/.gemini/config/skills and ~/.agents/skills
+    #    whenever the skill is already present in the backup or consolidated inside a backup suite.
+    for loose_label, loose_dir in (("config-skills", cfg_dst / "skills"), ("agents-skills", agents_dst)):
+        if not loose_dir.exists():
+            continue
+        for existing in sorted(loose_dir.iterdir()):
+            if not existing.is_dir():
+                continue
+            if is_covered_by_backup(existing.name, covered_skills) or is_covered_by_backup(
+                read_skill_name(existing), covered_skills
+            ):
+                archive_move(existing, archive_root, loose_label)
+                archived_skills.append(f"{loose_label}/{existing.name}")
 
     def restore_tree(src: pathlib.Path, dst: pathlib.Path) -> int:
         if not src.exists():
@@ -348,6 +491,12 @@ def cmd_restore(
     print(f"\nRestore complete into {target_home}:")
     for k, v in restored.items():
         print(f"  {k:20}: {v} file(s)")
+    if archived_plugins or archived_skills:
+        print(f"\nDeduplicated pre-existing standalone installs (kept backup suite versions; old copies safely archived in {archive_root}):")
+        if archived_plugins:
+            print(f"  Displaced plugins ({len(archived_plugins)}): {archived_plugins}")
+        if archived_skills:
+            print(f"  Displaced skills  ({len(archived_skills)}): {archived_skills}")
     return 0
 
 

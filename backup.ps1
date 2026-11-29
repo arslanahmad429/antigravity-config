@@ -19,6 +19,11 @@ $ErrorActionPreference = 'Stop'
 $repoDir = $PSScriptRoot
 $pyScript = Join-Path $repoDir "scripts\sync-backup.py"
 
+# Ensure this backup repo always uses its local fail-closed pre-commit secret guard
+if (Test-Path (Join-Path $repoDir ".git")) {
+    git -C $repoDir config --local core.hooksPath .githooks
+}
+
 Write-Host "=== Backing up Antigravity global config (zero-secret mode) ===" -ForegroundColor Cyan
 python $pyScript backup --repo $repoDir
 if ($LASTEXITCODE -ne 0) {
