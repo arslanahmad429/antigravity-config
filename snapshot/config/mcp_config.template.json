@@ -40,16 +40,6 @@
       },
       "serverUrl": "https://developerknowledge.googleapis.com/mcp"
     },
-    "vercel": {
-      "args": [
-        "-y",
-        "vercel-mcp-pro"
-      ],
-      "command": "npx",
-      "env": {
-        "VERCEL_TOKEN": "${VERCEL_TOKEN}"
-      }
-    },
     "graphify": {
       "command": "python",
       "args": [

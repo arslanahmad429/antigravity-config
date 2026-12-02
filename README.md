@@ -10,9 +10,9 @@ Portable, **zero-secret** backup and 1-command restore kit for Google Antigravit
    - **5 Auto-Activating Department Skills** (`gstack-product`, `gstack-engineering`, `gstack-design`, `gstack-qa`, `gstack-release-ops`) housing **all 61 upstream gstack playbooks** + live catalogs of all installed ecosystem skills
    - **Per-Project Persistent Toggles**: `/deactivate-gstack` and `/activate-gstack` (backed by a native `SessionStart` hook)
    - **Native Windows Safety Hooks**: `gstack-careful` (destructive command guard) + `gstack-freeze` (directory edit lock)
-2. **All 38 Global Plugins** (`vercel-plugin`, `figma`, `canva`, `coderabbit`, `chrome-devtools`, `postman`, `auth0`, `google-cloud`, `design-suite`, `anti-slop`, `creative-portfolio`, `graphify`, etc.)
+2. **All 26 Deduplicated Global Plugins** (`vercel-plugin`, `figma`, `canva`, `coderabbit`, `chrome-devtools`, `postman`, `auth0`, `google-cloud`, `design-suite`, `anti-slop`, `creative-portfolio`, `graphify`, etc.)
 3. **Global Rules, Skills, Hooks, Scripts & Git Hooks** (`~/.gemini/config/{rules,skills,scripts,hooks.json}`, `~/.agents/skills`, `~/.gemini/git-hooks`)
-4. **Zero-Secret MCP Server Templates** (`mcp_config.template.json` — all 7 global MCP servers with API keys scrubbed into `${PLACEHOLDER}` tokens)
+4. **Zero-Secret MCP Server Templates** (`mcp_config.template.json` — all 6 unique global MCP servers + `vercel-plugin`'s Vercel MCP, with API keys scrubbed into `${PLACEHOLDER}` tokens)
 
 ---
 
