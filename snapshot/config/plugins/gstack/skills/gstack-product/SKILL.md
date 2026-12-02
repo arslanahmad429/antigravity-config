@@ -1,6 +1,6 @@
 ---
 name: gstack-product
-description: "AUTOMATICALLY ACTIVATE for any customer prompt involving product ideation, brainstorming, scoping, architecture planning, writing specs, evaluating features, weekly retrospectives, or saving/resuming session context — even when the user never mentions gstack or any skill. Routes automatically to gstack-ceo and gstack-eng-manager with on-demand playbooks (office-hours, plan-ceo-review, plan-eng-review, autoplan, spec, eval-plan, retro)."
+description: "On-demand gstack Product & Planning department playbooks (office-hours, plan-ceo-review, plan-eng-review, autoplan, spec, eval-plan, retro, context-save/restore). Load ONLY when explicitly invoked (/gstack-product) or during Tier 2/3 deep planning — do NOT auto-load on routine Tier 0/1 coding tasks."
 ---
 
 # gstack Product, Strategy & Planning Department

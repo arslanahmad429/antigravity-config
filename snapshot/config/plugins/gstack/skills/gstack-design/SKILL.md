@@ -1,6 +1,6 @@
 ---
 name: gstack-design
-description: "AUTOMATICALLY ACTIVATE for any customer prompt involving UI/UX design, frontend craft, creating or auditing DESIGN.md systems, visual layout reviews, eliminating AI slop, live visual browser inspection, design variants, shippable HTML/CSS/React/Vue UI, or motion loops — even when the user never mentions gstack or any skill. Owned by gstack-design-lead."
+description: "On-demand gstack Design & UI Craft playbooks (plan-design-review, design-consultation for DESIGN.md, live browser design-review, design-shotgun, design-html, design-motion). Load ONLY when explicitly invoked (/gstack-design) or during Tier 2/3 design work — do NOT auto-load on simple label or CRUD UI edits."
 ---
 
 # gstack Design & UI Craft Department

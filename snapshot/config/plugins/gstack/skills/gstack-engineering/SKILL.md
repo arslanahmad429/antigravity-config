@@ -1,6 +1,6 @@
 ---
 name: gstack-engineering
-description: "AUTOMATICALLY ACTIVATE for any customer prompt involving implementing features, reviewing code or PR diffs, fixing build/lint/test failures, auditing test suites, extracting shared utilities, checking code health, rebasing stale PRs, or designing APIs/CLIs/SDKs — even when the user never mentions gstack or any skill. Routes to gstack-staff-engineer, gstack-builder, gstack-devex-lead, and gstack-eng-manager."
+description: "On-demand gstack Engineering & Review department playbooks (review with 10 specialist checklists, build-check, deslop-shared-libs, test-audit, health, modernize, devex-review). Load ONLY when explicitly invoked (/gstack-engineering) or during Tier 2/3 deep review — do NOT auto-load on routine Tier 0/1 coding tasks."
 ---
 
 # gstack Engineering, Code Review & DX Department

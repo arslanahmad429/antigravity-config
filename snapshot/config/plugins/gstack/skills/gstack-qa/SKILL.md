@@ -1,6 +1,6 @@
 ---
 name: gstack-qa
-description: "AUTOMATICALLY ACTIVATE for any customer prompt involving testing, verifying live web apps, APIs, CLIs, background jobs, or webhooks, reproducing bugs, writing regression tests, fixing root causes, or benchmarking page speed and Core Web Vitals — even when the user never mentions gstack or any skill. Owned by gstack-qa-lead."
+description: "On-demand gstack QA & Benchmarking playbooks (live browser/API/CLI qa, qa-only report, browse, Core Web Vitals benchmark). Load ONLY when explicitly invoked (/gstack-qa) or when the user asks for automated QA — never auto-run when the user plans to test locally."
 ---
 
 # gstack QA, Verification & Performance Department

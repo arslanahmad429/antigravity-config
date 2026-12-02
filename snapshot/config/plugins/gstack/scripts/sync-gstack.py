@@ -99,11 +99,10 @@ DEPARTMENTS: dict[str, dict] = {
     "gstack-product": {
         "title": "gstack Product, Strategy & Planning Department",
         "description": (
-            "AUTOMATICALLY ACTIVATE for any customer prompt involving product ideation, "
-            "brainstorming, scoping, architecture planning, writing specs, evaluating features, "
-            "weekly retrospectives, or saving/resuming session context — even when the user never "
-            "mentions gstack or any skill. Routes automatically to gstack-ceo and gstack-eng-manager "
-            "with on-demand playbooks (office-hours, plan-ceo-review, plan-eng-review, autoplan, spec, eval-plan, retro)."
+            "On-demand gstack Product & Planning department playbooks (office-hours, "
+            "plan-ceo-review, plan-eng-review, autoplan, spec, eval-plan, retro, context-save/restore). "
+            "Load ONLY when explicitly invoked (/gstack-product) or during Tier 2/3 deep planning — "
+            "do NOT auto-load on routine Tier 0/1 coding tasks."
         ),
         "employees": ["gstack-ceo", "gstack-eng-manager", "gstack-tech-writer"],
         "playbooks": [
@@ -127,11 +126,10 @@ DEPARTMENTS: dict[str, dict] = {
     "gstack-engineering": {
         "title": "gstack Engineering, Code Review & DX Department",
         "description": (
-            "AUTOMATICALLY ACTIVATE for any customer prompt involving implementing features, "
-            "reviewing code or PR diffs, fixing build/lint/test failures, auditing test suites, "
-            "extracting shared utilities, checking code health, rebasing stale PRs, or designing "
-            "APIs/CLIs/SDKs — even when the user never mentions gstack or any skill. Routes to "
-            "gstack-staff-engineer, gstack-builder, gstack-devex-lead, and gstack-eng-manager."
+            "On-demand gstack Engineering & Review department playbooks (review with 10 specialist "
+            "checklists, build-check, deslop-shared-libs, test-audit, health, modernize, devex-review). "
+            "Load ONLY when explicitly invoked (/gstack-engineering) or during Tier 2/3 deep review — "
+            "do NOT auto-load on routine Tier 0/1 coding tasks."
         ),
         "employees": ["gstack-staff-engineer", "gstack-builder", "gstack-devex-lead", "gstack-eng-manager"],
         "playbooks": [
@@ -156,10 +154,10 @@ DEPARTMENTS: dict[str, dict] = {
     "gstack-design": {
         "title": "gstack Design & UI Craft Department",
         "description": (
-            "AUTOMATICALLY ACTIVATE for any customer prompt involving UI/UX design, frontend craft, "
-            "creating or auditing DESIGN.md systems, visual layout reviews, eliminating AI slop, "
-            "live visual browser inspection, design variants, shippable HTML/CSS/React/Vue UI, or "
-            "motion loops — even when the user never mentions gstack or any skill. Owned by gstack-design-lead."
+            "On-demand gstack Design & UI Craft playbooks (plan-design-review, design-consultation "
+            "for DESIGN.md, live browser design-review, design-shotgun, design-html, design-motion). "
+            "Load ONLY when explicitly invoked (/gstack-design) or during Tier 2/3 design work — "
+            "do NOT auto-load on simple label or CRUD UI edits."
         ),
         "employees": ["gstack-design-lead"],
         "playbooks": [
@@ -177,10 +175,9 @@ DEPARTMENTS: dict[str, dict] = {
     "gstack-qa": {
         "title": "gstack QA, Verification & Performance Department",
         "description": (
-            "AUTOMATICALLY ACTIVATE for any customer prompt involving testing, verifying live web "
-            "apps, APIs, CLIs, background jobs, or webhooks, reproducing bugs, writing regression "
-            "tests, fixing root causes, or benchmarking page speed and Core Web Vitals — even when "
-            "the user never mentions gstack or any skill. Owned by gstack-qa-lead."
+            "On-demand gstack QA & Benchmarking playbooks (live browser/API/CLI qa, qa-only report, "
+            "browse, Core Web Vitals benchmark). Load ONLY when explicitly invoked (/gstack-qa) or "
+            "when the user asks for automated QA — never auto-run when the user plans to test locally."
         ),
         "employees": ["gstack-qa-lead"],
         "playbooks": [
@@ -201,11 +198,10 @@ DEPARTMENTS: dict[str, dict] = {
     "gstack-release-ops": {
         "title": "gstack Release, Docs, Security & Safety Department",
         "description": (
-            "AUTOMATICALLY ACTIVATE for any customer prompt involving shipping PRs, releases, "
-            "merges, deployments, post-deploy canary checks, documentation audits or authoring, "
-            "architecture diagrams, recording project learnings, OWASP/STRIDE security audits, or "
-            "safety/edit-lock guardrails — even when the user never mentions gstack or any skill. "
-            "Owned by gstack-release-engineer, gstack-security-warden, and gstack-tech-writer."
+            "On-demand gstack Release, Docs, Security & Safety playbooks (ship, land-and-deploy, "
+            "setup-deploy, canary, document-release, document-generate, diagram, learn, careful, "
+            "freeze, guard, unfreeze). Load ONLY when explicitly invoked (/gstack-release-ops) or "
+            "for actual release/doc/security/safety requests."
         ),
         "employees": ["gstack-release-engineer", "gstack-security-warden", "gstack-tech-writer"],
         "playbooks": [

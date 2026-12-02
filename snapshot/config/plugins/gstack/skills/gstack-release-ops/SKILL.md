@@ -1,6 +1,6 @@
 ---
 name: gstack-release-ops
-description: "AUTOMATICALLY ACTIVATE for any customer prompt involving shipping PRs, releases, merges, deployments, post-deploy canary checks, documentation audits or authoring, architecture diagrams, recording project learnings, OWASP/STRIDE security audits, or safety/edit-lock guardrails — even when the user never mentions gstack or any skill. Owned by gstack-release-engineer, gstack-security-warden, and gstack-tech-writer."
+description: "On-demand gstack Release, Docs, Security & Safety playbooks (ship, land-and-deploy, setup-deploy, canary, document-release, document-generate, diagram, learn, careful, freeze, guard, unfreeze). Load ONLY when explicitly invoked (/gstack-release-ops) or for actual release/doc/security/safety requests."
 ---
 
 # gstack Release, Docs, Security & Safety Department
