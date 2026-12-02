@@ -27,11 +27,15 @@ Antigravity subagents run in isolated context windows by platform design, so **n
   1. The Managing Director reads the repo **once** and writes a compact **Shared Context Brief** (exact target file paths + line numbers, relevant DB schema/types, existing patterns to reuse, exact Customer constraints, and changed diff summary) into `<Artifact Directory>/gstack-shared-context.md` (or inline in the `Prompt`).
   2. Every `invoke_subagent` prompt MUST pass that Shared Context Brief and explicitly instruct the subagent: **"Read ONLY the Shared Context Brief and the exact files/diffs listed — do NOT scan or re-read unrelated repo files."**
 
-## 3. Strict Diff Minimalism & No Unrequested Test Scaffolding
+## 3. Strict Diff-Only Inspection, Minimal Code & No Unrequested Tests
 
-1. **NO Unrequested Unit Tests or Test Scaffolding:** **NEVER** create new unit test files, install test frameworks (Jest/Vitest/Pytest/Playwright), build mock DB harnesses, or write test suites **unless the Customer explicitly asks for tests**. If the repo already has existing tests for touched files, you may run them to check for regressions — do NOT write new test files unasked, especially when the Customer says they will test on the local server themselves.
-2. **Surgical Pattern Replication (Minimal Code, Zero Bloat):** When the Customer asks to apply an existing pattern (*"same as jobs"*, *"same pagination as saved jobs"*), copy/reuse the **exact existing repo pattern** and touch **only** the required files. Prefer a clean 200-line surgical diff over a 1,500-line rewrite. No speculative abstractions, no unrequested refactors of untouched tables/modules.
-3. **Zero Heavy Playbook Auto-Dumps:** Do **NOT** read 40–85 KB `references/*/PLAYBOOK.md` files on routine tasks; open a deep playbook only when explicitly invoked (`/gstack-*`) or genuinely needed in Tier 2/3.
+1. **STRICT `git diff`-ONLY REVIEW & INSPECTION (HARD RULE — APPLIES TO ALL REVIEWERS/AUDITORS):** Every code reviewer, security auditor, QA verifier, design reviewer, or doc auditor (whether main context, `gstack-*`, `code-reviewer`, or any skill) MUST inspect **ONLY** the changes made for the current task via `git diff` (i.e. `git diff`, `git diff --cached`, and newly created files in `git status --short`).
+   - **NEVER** scan, grep, lint, or audit untouched files or the whole repository unless the Customer explicitly says *"audit the whole repo"*.
+   - **NEVER** run whole-repo duplication scans or load multi-file checklist dumps (`specialists/*.md` / `*-suite` mega-files) during a diff review.
+   - Read surrounding lines inside a modified file ONLY when strictly needed to understand a changed hunk. A diff inspection should take **1–3 tool calls**, never an endless loop.
+2. **NO Unrequested Unit Tests or Test Scaffolding:** **NEVER** create new unit test files, install test frameworks (Jest/Vitest/Pytest/Playwright), build mock DB harnesses, or write test suites **unless the Customer explicitly asks for tests**. If the repo already has existing tests for touched files, you may run them to check for regressions — do NOT write new test files unasked, especially when the Customer says they will test on the local server themselves.
+3. **Surgical Pattern Replication (Minimal Code, Zero Bloat):** When the Customer asks to apply an existing pattern (*"same as jobs"*, *"same pagination as saved jobs"*), copy/reuse the **exact existing repo pattern** and touch **only** the required files. Prefer a clean 200-line surgical diff over a 1,500-line rewrite. No speculative abstractions, no unrequested refactors of untouched tables/modules.
+4. **Zero Heavy Playbook Auto-Dumps:** Do **NOT** read 40–85 KB `references/*/PLAYBOOK.md` files on routine tasks; open a deep playbook only when explicitly invoked (`/gstack-*`) or genuinely needed in Tier 2/3.
 
 ## 4. Core gstack Manifesto Principles
 
